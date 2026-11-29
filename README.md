@@ -8,3 +8,5 @@ Plain HTML/CSS/JS. No build step. Hosted free on Cloudflare Pages (build command
 - Project photos: put files in `assets/img/` and reference them as `assets/img/<file>` in `data.js`
 
 Every push to `main` publishes automatically.
+
+Live: https://micharebello.github.io/premiere-site/ (GitHub Pages, branch main, root).
