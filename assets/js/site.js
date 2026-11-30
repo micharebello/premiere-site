@@ -92,17 +92,17 @@
   }
   const hl = $("#highlights");
   if (hl) {
-    const lim = Number(hl.dataset.limit) || D.highlights.length;
-    hl.innerHTML = D.highlights.slice(0, lim).map((q) => `<figure class="quote rv">
-      ${stars(5)}<blockquote>“${esc(q.quote)}”</blockquote>
+    const good = D.highlights.filter((q) => (q.rating || 0) >= 4);
+    const lim = Number(hl.dataset.limit) || good.length;
+    hl.innerHTML = good.slice(0, lim).map((q) => `<figure class="quote rv">
+      ${stars(q.rating)}<blockquote>“${esc(q.quote)}”</blockquote>
       <figcaption><b>${esc(q.name)}</b> · ${esc(q.project)}<br>${q.url ? `<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.source)}</a>` : esc(q.source)}</figcaption></figure>`).join("");
   }
   const sum = $("#rev-summary");
   if (sum) {
-    const rated = D.reviews.filter((r) => r.rating && r.count);
-    const n = rated.reduce((a, r) => a + r.count, 0);
-    const avg = rated.reduce((a, r) => a + r.rating * r.count, 0) / Math.max(1, n);
-    sum.textContent = `${avg.toFixed(1)} average across ${n} public reviews on ${rated.length} sites, plus a BBB A+ rating and Home Depot Pro Referral Top Pro status.`;
+    const rated = D.reviews.filter((r) => r.rating >= 4);
+    const parts = rated.map((r) => `${Number(r.rating).toFixed(1)} on ${r.name.split(" /")[0]}`);
+    sum.textContent = `Rated ${parts.slice(0, -1).join(", ")} and ${parts.slice(-1)}, plus a BBB A+ rating and Home Depot Pro Referral Top Pro status.`;
   }
 
   /* lightbox: shows every photo of the project that was tapped */
