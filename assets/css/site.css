@@ -346,3 +346,23 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);bo
 .quote figcaption a{color:var(--navy)}
 .alt .quote{background:#fff}
 #highlights+#reviews-grid{margin-top:16px}
+
+/* process timeline + FAQ */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:44px;top:10px;bottom:10px;width:1px;background:var(--line2)}
+.tl{position:relative;display:grid;grid-template-columns:90px minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:0 0 clamp(48px,6vw,72px)}
+.tl:last-child{padding-bottom:0}
+.tl-n{position:relative;z-index:1;width:90px;height:90px;border-radius:50%;background:#fff;border:1px solid var(--navy);display:grid;place-items:center;font:500 34px/1 var(--serif);color:var(--navy)}
+.tl-body h2{font-size:clamp(30px,3.4vw,42px);line-height:1.08;margin-top:14px}
+.tl-body .lead{margin-top:16px}
+.ticks{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;max-width:760px}
+.ticks li{position:relative;padding-left:26px;font-size:15px;line-height:1.55;color:var(--ink)}
+.ticks li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:7px;border-left:1.5px solid var(--navy);border-bottom:1.5px solid var(--navy);transform:rotate(-45deg)}
+.faq{border-top:1px solid var(--line2)}
+.faq details{border-bottom:1px solid var(--line2)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:16px 0;font:500 clamp(20px,2vw,24px)/1.25 var(--serif);color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 26px/1 var(--sans);color:var(--navy);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 20px;font-size:15.5px;line-height:1.75;color:var(--body);max-width:620px}
+@media (max-width:640px){.ticks{grid-template-columns:minmax(0,1fr)}.timeline::before{left:28px}.tl{grid-template-columns:56px minmax(0,1fr)}.tl-n{width:56px;height:56px;font-size:24px}.tl-body h2{margin-top:6px}}
