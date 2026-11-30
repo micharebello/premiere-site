@@ -81,12 +81,28 @@
   }
   $$(".ph img").forEach(guard);
 
-  /* reviews (home page cards) */
+  /* reviews: platform cards, highlights and summary */
+  const stars = (r) => `<span class="stars" style="--r:${Number(r) || 0}" role="img" aria-label="${r} out of 5 stars"></span>`;
   const rev = $("#reviews-grid");
   if (rev) {
     const list = D.reviews.filter((r) => r.url);
-    if (!list.length && $("#reviews")) $("#reviews").hidden = true;
-    rev.innerHTML = list.map((r) => `<a class="rev rv" href="${esc(r.url)}" target="_blank" rel="noopener"><div><b>${esc(r.name)}</b><br><span>${esc(r.note)}</span></div><span class="link">Read our reviews →</span></a>`).join("");
+    rev.innerHTML = list.map((r) => `<a class="rev rv" href="${esc(r.url)}" target="_blank" rel="noopener">
+      <div><b>${esc(r.name)}</b>${r.rating ? `<div class="rate"><strong>${Number(r.rating).toFixed(1)}</strong>${stars(r.rating)}</div><span>${r.count} review${r.count === 1 ? "" : "s"} · ${esc(r.note)}</span>` : `<br><span>${esc(r.note)}</span>`}</div>
+      <span class="link">Read on ${esc(r.name.split(" /")[0])} →</span></a>`).join("");
+  }
+  const hl = $("#highlights");
+  if (hl) {
+    const lim = Number(hl.dataset.limit) || D.highlights.length;
+    hl.innerHTML = D.highlights.slice(0, lim).map((q) => `<figure class="quote rv">
+      ${stars(5)}<blockquote>“${esc(q.quote)}”</blockquote>
+      <figcaption><b>${esc(q.name)}</b> · ${esc(q.project)}<br>${q.url ? `<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.source)}</a>` : esc(q.source)}</figcaption></figure>`).join("");
+  }
+  const sum = $("#rev-summary");
+  if (sum) {
+    const rated = D.reviews.filter((r) => r.rating && r.count);
+    const n = rated.reduce((a, r) => a + r.count, 0);
+    const avg = rated.reduce((a, r) => a + r.rating * r.count, 0) / Math.max(1, n);
+    sum.textContent = `${avg.toFixed(1)} average across ${n} public reviews on ${rated.length} sites, plus a BBB A+ rating and Home Depot Pro Referral Top Pro status.`;
   }
 
   /* lightbox: shows every photo of the project that was tapped */

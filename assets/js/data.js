@@ -18,16 +18,26 @@ window.PRG = {
     /* second inbox key goes here */
   ],
 
-  /* Review profiles. Leave "" to hide a platform. */
+  /* Review profiles (ratings checked Nov 2026). Leave url "" to hide a platform. */
   reviews: [
-    { name: "BBB", note: "A+ rating · Accredited Business", url: "https://www.bbb.org/search?find_text=Premiere%20Remodeling%20Group%20LLC&find_loc=North%20Chesterfield%2C%20VA" },
-    { name: "Google", note: "Google Business Profile", url: "" },
-    { name: "Home Depot", note: "Pro Referral · Top Pro", url: "" },
-    { name: "Houzz", note: "Projects and reviews", url: "" },
-    { name: "Yelp", note: "Customer reviews", url: "" },
-    { name: "Facebook", note: "Recommendations", url: "" },
-    { name: "Angi", note: "Verified reviews", url: "" },
-    { name: "Nextdoor", note: "Neighbor recommendations", url: "" }
+    { name: "Google", rating: 4.7, count: 6, note: "Google Business Profile", url: "https://www.google.com/maps?cid=12420721086828095170" },
+    { name: "BBB", rating: 5.0, count: 2, note: "A+ rating · Accredited Business", url: "https://www.bbb.org/us/va/richmond/profile/remodeling/premiere-remodeling-group-llc-0603-63415169/customer-reviews" },
+    { name: "HomeAdvisor / Angi", rating: 4.3, count: 4, note: "Verified homeowner reviews", url: "https://www.homeadvisor.com/rated.PremiereRemodelingGroup.109082639.html" },
+    { name: "Yelp", rating: 4.3, count: 3, note: "Customer reviews", url: "https://www.yelp.com/biz/premiere-remodeling-group-richmond-3" },
+    { name: "Home Depot", rating: null, count: null, note: "Pro Referral · Top Pro", url: "" },
+    { name: "Houzz", rating: null, count: null, note: "Projects and reviews", url: "" },
+    { name: "Facebook", rating: null, count: null, note: "Recommendations", url: "" }
+  ],
+
+  /* Short highlights from real reviews, with where they were posted. */
+  highlights: [
+    { quote: "Stuck with his proposal thru completion without any change orders.", name: "Evan W.", project: "Composite deck", source: "Google & BBB", url: "https://www.bbb.org/us/va/richmond/profile/remodeling/premiere-remodeling-group-llc-0603-63415169/customer-reviews" },
+    { quote: "Best remodeling company there is! Very professional, and detail oriented.", name: "Beny A.", project: "Remodeling", source: "BBB", url: "https://www.bbb.org/us/va/richmond/profile/remodeling/premiere-remodeling-group-llc-0603-63415169/customer-reviews" },
+    { quote: "Did an excellent job at an affordable price.", name: "Leon B.", project: "Bathroom remodel", source: "Google", url: "https://www.google.com/maps?cid=12420721086828095170" },
+    { quote: "Very honest and reliable. He stood by his estimate.", name: "Carolyn O.", project: "Williamsburg, VA", source: "Client review", url: "" },
+    { quote: "Very great service, responsible, excellent work, and great pricing.", name: "Roque A.", project: "Remodeling", source: "Yelp", url: "https://www.yelp.com/biz/premiere-remodeling-group-richmond-3" },
+    { quote: "Very efficient, on time, in and out, professional service.", name: "Beny A.", project: "Interior painting", source: "HomeAdvisor", url: "https://www.homeadvisor.com/rated.PremiereRemodelingGroup.109082639.html" },
+    { quote: "They did a bathroom remodel at my house. It looked great.", name: "Collin", project: "Bathroom remodel", source: "Google", url: "https://www.google.com/maps?cid=12420721086828095170" }
   ],
 
   /* Estimator rates: [low, high] per unit, installed, average market pricing. */
