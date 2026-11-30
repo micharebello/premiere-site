@@ -9,4 +9,4 @@ Plain HTML/CSS/JS. No build step. Hosted free on Cloudflare Pages (build command
 
 Every push to `main` publishes automatically.
 
-Live: https://micharebello.github.io/premiere-site/ (GitHub Pages, branch main, root).
+Live: https://premiereremodeling.com (GitHub Pages, branch main, root; DNS at Squarespace).
