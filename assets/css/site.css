@@ -202,7 +202,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);bo
 .other{margin-top:28px;font-size:14px;color:var(--muted)}.other b{color:var(--ink);font-weight:500}
 
 /* reviews */
-.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:44px}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:44px}
 .rev{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:170px;padding:26px;border:1px solid var(--line2);text-decoration:none;background:#fff;transition:border-color .25s,transform .35s}
 .rev:hover{border-color:var(--navy);transform:translateY(-3px)}
 .rev b{font:500 28px/1.1 var(--serif);color:var(--ink)}

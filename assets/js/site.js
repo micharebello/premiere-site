@@ -85,10 +85,13 @@
   const stars = (r) => `<span class="stars" style="--r:${Number(r) || 0}" role="img" aria-label="${r} out of 5 stars"></span>`;
   const rev = $("#reviews-grid");
   if (rev) {
-    const list = D.reviews.filter((r) => r.url);
-    rev.innerHTML = list.map((r) => `<a class="rev rv" href="${esc(r.url)}" target="_blank" rel="noopener">
-      <div><b>${esc(r.name)}</b>${r.rating ? `<div class="rate"><strong>${Number(r.rating).toFixed(1)}</strong>${stars(r.rating)}</div><span>${r.count} review${r.count === 1 ? "" : "s"} · ${esc(r.note)}</span>` : `<br><span>${esc(r.note)}</span>`}</div>
-      <span class="link">Read on ${esc(r.name.split(" /")[0])} →</span></a>`).join("");
+    const list = D.reviews.filter((r) => r.url || r.rating >= 4);
+    rev.innerHTML = list.map((r) => {
+      const body = `<div><b>${esc(r.name)}</b>${r.rating ? `<div class="rate"><strong>${Number(r.rating).toFixed(1)}</strong>${stars(r.rating)}</div><span>${r.count} review${r.count === 1 ? "" : "s"} · ${esc(r.note)}</span>` : `<br><span>${esc(r.note)}</span>`}</div>`;
+      return r.url
+        ? `<a class="rev rv" href="${esc(r.url)}" target="_blank" rel="noopener">${body}<span class="link">Read on ${esc(r.name.split(" /")[0])} →</span></a>`
+        : `<div class="rev rv">${body}<span class="small muted">Verified in Home Depot Pro Xtra</span></div>`;
+    }).join("");
   }
   const hl = $("#highlights");
   if (hl) {
@@ -101,7 +104,7 @@
   const sum = $("#rev-summary");
   if (sum) {
     const rated = D.reviews.filter((r) => r.rating >= 4);
-    const parts = rated.map((r) => `${Number(r.rating).toFixed(1)} on ${r.name.split(" /")[0]}`);
+    const parts = rated.map((r) => `${Number(r.rating).toFixed(1)} on ${r.name.split(" /")[0].replace(" Pro Referral", "")}`);
     sum.textContent = `Rated ${parts.slice(0, -1).join(", ")} and ${parts.slice(-1)}, plus a BBB A+ rating and Home Depot Pro Referral Top Pro status.`;
   }
 
