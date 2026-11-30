@@ -14,8 +14,8 @@ window.PRG = {
   /* Lead delivery: one Web3Forms access key per inbox (web3forms.com emails the key to each address).
      Every estimate request is sent to each key's inbox. Empty list = form falls back to email. */
   web3formsKeys: [
-    /* "key for info@premiereremodeling.com", */
-    /* "key for michael@premiereremodeling.com" */
+    "71115a5c-d57c-4d9a-bcd0-9055162d53a1"
+    /* second inbox key goes here */
   ],
 
   /* Review profiles. Leave "" to hide a platform. */
