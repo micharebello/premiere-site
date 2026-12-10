@@ -3,66 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Premiere Field | Premiere Remodeling Group</title>
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Sign in to the Premiere Remodeling Group employee and subcontractor portal.">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Premiere Remodeling Group">
-  <meta property="og:title" content="Premiere Field">
-  <meta property="og:description" content="Employee and subcontractor portal for Premiere Remodeling Group.">
-  <meta property="og:url" content="https://premiereremodeling.com/field/">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/assets/css/site.css">
-  <style>
-    body { min-height:100vh; min-height:100svh; display:grid; grid-template-rows:auto 1fr; }
-    .field-header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
-      gap:.75rem; padding:1.4rem clamp(1rem,5vw,5rem); border-bottom:1px solid var(--line2); }
-    .field-header button { background:none; border:none; padding:.6rem .25rem; cursor:pointer;
-      color:var(--navy); font:500 .9375rem/1.6 var(--sans); text-decoration:underline; text-underline-offset:.25rem; }
-    .field-main { width:min(29rem,100% - 2.5rem); margin:auto; padding:3rem 0 5rem; }
-    .field-label { display:flex; align-items:center; gap:.75rem; color:var(--navy); font-weight:600;
-      font-size:.875rem; text-transform:uppercase; letter-spacing:.1em; }
-    .field-label::before { content:""; width:2.25rem; height:2px; background:currentColor; }
-    .field-main h1 { font-size:clamp(2.65rem,10vw,4.3rem); line-height:1.08; letter-spacing:-.035em; margin:1rem 0; }
-    .field-main p { line-height:1.6; }
-    .field-main .btn { width:100%; margin:1.75rem 0 1.25rem; font-size:1rem; padding:.85rem 1rem; line-height:1.35; }
-    .field-help { font-size:.9375rem; color:var(--muted); }
-    .field-help strong { color:var(--ink); }
-    :focus-visible { outline:3px solid #1D8FCB; outline-offset:4px; }
-    @media(max-width:25rem) {
-      .field-header .mark { gap:.45rem; }
-      .field-header .mark b { font-size:1.22rem; }
-      .field-header .mark small { letter-spacing:.26em; font-size:.55rem; }
-    }
-  </style>
+  <title>Create your account | Premiere Remodeling Group</title>
+  <meta property="og:title" content="Premiere Remodeling Group | Crew registration">
+  <meta property="og:description" content="Create your account online. Crea tu cuenta en línea.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://app.premiereremodeling.com/signup">
+  <script>window.location.replace("https://app.premiereremodeling.com/signup");</script>
+  <meta http-equiv="refresh" content="0; url=https://app.premiereremodeling.com/signup">
 </head>
 <body>
-  <header class="field-header">
-    <a class="mark" href="/" aria-label="Premiere Remodeling Group"><span class="sq" aria-hidden="true"><i></i><i></i><i></i></span><span><b>PREMIERE</b><small>REMODELING GROUP</small></span></a>
-    <button type="button" lang="es" id="language" hidden>Español</button>
-  </header>
-  <main class="field-main">
-    <div class="field-label" data-es="Portal del equipo">Crew portal</div>
-    <h1>Premiere Field</h1>
-    <p data-es="Si eres empleado o subcontratista, inicia sesión con el correo donde recibiste la invitación.">Employees and subcontractors can sign in with the email address on their invitation.</p>
-    <a class="btn" href="https://premier-field.fabledcream66.chatgpt.site/employee" rel="nofollow noreferrer" data-es="Abrir Premiere Field">Open Premiere Field</a>
-    <p class="field-help"><strong data-es="¿Necesitas acceso?">Need access?</strong>
-      <span data-es="Pídele al encargado de tu proyecto que te invite con el correo que usarás para iniciar sesión.">Ask your project manager to invite you using the email you’ll sign in with.</span></p>
-  </main>
-  <script>
-    const language = document.getElementById('language');
-    const labels = document.querySelectorAll('[data-es]');
-    for (const label of labels) label.dataset.en = label.textContent;
-    function setLanguage(lang) {
-      document.documentElement.lang = lang;
-      for (const label of labels) label.textContent = label.dataset[lang];
-      language.lang = lang === 'es' ? 'en' : 'es';
-      language.textContent = lang === 'es' ? 'English' : 'Español';
-    }
-    language.addEventListener('click', () => setLanguage(language.lang));
-    setLanguage(/^es\b/i.test(navigator.language) ? 'es' : 'en');
-    language.hidden = false;
-  </script>
+  <p><a href="https://app.premiereremodeling.com/signup">Create your account <span lang="es">/ Crea tu cuenta</span></a></p>
 </body>
 </html>
