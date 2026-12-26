@@ -53,17 +53,33 @@ window.PRG = {
     lvp: { label: "LVP flooring", perSqFt: [7, 8] }
   },
 
-  /* Projects. category: Kitchens | Bathrooms | Whole home | Outdoor. featured: shown on the home page.
+  /* Photo descriptions for screen readers (alt text). Add one line for every new photo. */
+  alts: {
+    "assets/img/projects/trex-deck-1.jpg": "Gray Trex composite deck with black railings, a covered grill and woods beyond the yard",
+    "assets/img/projects/trex-deck-2.jpg": "Gray composite deck boards and black railing overlooking a fenced yard and trees",
+    "assets/img/projects/trex-deck-3.jpg": "Corner of the composite deck beside the house, with black railing and a covered grill",
+    "assets/img/projects/trex-deck-4.jpg": "Raised composite deck seen from the yard, with black railings and lattice skirting",
+    "assets/img/projects/trex-deck-5.jpg": "Wide composite stairs with black railings leading up to the deck",
+    "assets/img/projects/trex-deck-6.jpg": "Composite deck and black railing with the backyard below",
+    "assets/img/projects/covered-deck-1.jpg": "Raised deck with a gabled timber roof, white and black railings, and a table set up in the yard",
+    "assets/img/projects/covered-deck-2.jpg": "Covered deck with exposed wood rafters and stairs down to the yard",
+    "assets/img/projects/bathroom-before.jpg": "Bathroom before: framed corner shower stall and white square floor tile",
+    "assets/img/projects/bathroom-after.jpg": "Bathroom after: glass shower with dark arabesque tile, brass fixtures and marble hexagon floor",
+    "assets/img/projects/screened-porch-1.jpg": "Screened porch on a raised deck beside a backyard pool",
+    "assets/img/projects/screened-porch-2.jpg": "White screened porch with a gabled roof on wood posts at the back of a house",
+    "assets/img/projects/composite-deck-white-rail-1.jpg": "Long gray composite deck with white railings along the back of a house",
+    "assets/img/projects/porch-builds-1.jpg": "Front of a split-level home with a small gabled entry porch over the front door",
+    "assets/img/projects/porch-builds-2.jpg": "Small covered back-door porch opening onto a brick patio"
+  },
+
+  /* Only add photos Premiere Remodeling took or has written permission to use. No MLS or listing photos.
+     Projects. category: Kitchens | Bathrooms | Whole home | Outdoor. featured: shown on the home page.
      image = cover photo; gallery = more photos; before/after = shows a drag-to-compare slider. */
   projects: [
     { id: "trex-deck", title: "Trex composite deck with black railings", category: "Outdoor", location: "Central Virginia", date: "Aug 2026", featured: true,
       description: "Trex Rocky Harbor composite decking with matching fascia, black railings and black post sleeves, plus a wide stair down to the yard. Clean, modern and low-maintenance.",
       image: "assets/img/projects/trex-deck-1.jpg",
       gallery: ["assets/img/projects/trex-deck-5.jpg", "assets/img/projects/trex-deck-2.jpg", "assets/img/projects/trex-deck-3.jpg", "assets/img/projects/trex-deck-4.jpg", "assets/img/projects/trex-deck-6.jpg"] },
-    { id: "whole-home-flip", title: "Whole-home renovation", category: "Whole home", location: "Central Virginia", date: "Oct 2025", featured: true,
-      description: "A top-to-bottom renovation: a white shaker kitchen with quartz counters, herringbone backsplash, stainless appliances and pendant lights; wood-look plank floors throughout; a bright bonus room; and a modern bath with matte-black fixtures, a black-grid glass shower panel and floating wood shelves.",
-      image: "assets/img/projects/whole-home-flip-1.jpg",
-      gallery: ["assets/img/projects/whole-home-flip-2.jpg", "assets/img/projects/whole-home-flip-3.jpg", "assets/img/projects/whole-home-flip-4.jpg", "assets/img/projects/whole-home-flip-7.jpg", "assets/img/projects/whole-home-flip-5.jpg", "assets/img/projects/whole-home-flip-6.jpg", "assets/img/projects/whole-home-flip-8.jpg", "assets/img/projects/whole-home-flip-9.jpg"] },
     { id: "green-kitchen", title: "Kitchen with green cabinetry", category: "Kitchens", location: "Central Virginia", featured: true,
       description: "Green cabinets with gold hardware, clay-look tile, white quartz counters and backsplash, a pot filler, stainless appliances and hardwood floors.",
       image: "https://static.wixstatic.com/media/0932d0_d7dc14d7424443d7b04483a322218898~mv2.jpg" },
@@ -73,7 +89,7 @@ window.PRG = {
     { id: "bathroom-transformation", title: "Bathroom transformation", category: "Bathrooms", location: "Central Virginia", date: "Mar 2025", featured: false,
       description: "From a dated corner shower stall to a spa-style bath: a glass shower with dark arabesque tile and brass fixtures, a wood-paneled tub and shower surround, marble hexagon floor tile and a wood vanity.",
       image: "assets/img/projects/bathroom-after.jpg", before: "assets/img/projects/bathroom-before.jpg", after: "assets/img/projects/bathroom-after.jpg" },
-    { id: "screened-porches", title: "Screened porches", category: "Outdoor", location: "Central Virginia", date: "Mar 2025", featured: false,
+    { id: "screened-porches", title: "Screened porches", category: "Outdoor", location: "Central Virginia", date: "Mar 2025", featured: true,
       description: "Screened porches built on raised decks, with white railings and gabled roofs, including one overlooking a backyard pool.",
       image: "assets/img/projects/screened-porch-2.jpg", gallery: ["assets/img/projects/screened-porch-1.jpg"] },
     { id: "composite-deck-white", title: "Composite deck with white railings", category: "Outdoor", location: "Central Virginia", date: "May 2026", featured: false,

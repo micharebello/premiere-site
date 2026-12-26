@@ -11,30 +11,30 @@
 <meta property="og:description" content="How working with Premiere Remodeling Group works: a free custom estimate, a deposit to get scheduled, progress photos in our client app, and a final walkthrough.">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","name":"Premiere Remodeling Group LLC","telephone":"+1-804-647-4669","email":"info@premiereremodeling.com","foundingDate":"2018","address":{"@type":"PostalAddress","streetAddress":"9510 Iron Bridge Road, Suite 100","addressLocality":"North Chesterfield","addressRegion":"VA","postalCode":"23234","addressCountry":"US"},"areaServed":["Richmond","Chesterfield","Henrico","Midlothian","Chester","Glen Allen","Mechanicsville","Ashland","Sandston","Colonial Heights","Hopewell","Petersburg","Fredericksburg","Charlottesville","Williamsburg","Newport News","West Point"],"sameAs":["https://www.instagram.com/premiereremodeling/"]}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header class="hdr">
   <div class="wrap">
-    <a class="mark" href="index.html" aria-label="Premiere Remodeling Group home"><span class="sq"><i></i><i></i><i></i></span><span><b>PREMIERE</b><small>REMODELING GROUP</small></span></a>
+    <a class="mark" href="index.html"><span class="sq"><i></i><i></i><i></i></span><span><b>PREMIERE</b> <small>REMODELING GROUP</small></span></a>
     <nav class="nav" aria-label="Main"><a href="projects.html">Projects</a><a href="reviews.html">Reviews</a><a href="process.html" aria-current="page">How it works</a><a href="index.html#estimator">Cost estimator</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
-    <div class="hdr-cta"><a class="tel" href="tel:+18046474669">(804) 647-4669</a><a class="btn sm" href="contact.html">Request an estimate</a><button class="menu-btn" type="button" data-open-menu aria-label="Open menu"><span></span></button></div>
+    <div class="hdr-cta"><a class="tel" href="tel:+18046474669">(804) 647-4669</a><a class="btn sm" href="contact.html">Request an estimate</a><button class="menu-btn" type="button" data-open-menu aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button></div>
   </div>
 </header>
-<div class="drawer" aria-label="Menu">
-  <div class="drawer-top"><a class="mark" href="index.html"><span class="sq"><i></i><i></i><i></i></span><span><b>PREMIERE</b><small>REMODELING GROUP</small></span></a><button class="x" type="button" data-close-menu aria-label="Close menu">×</button></div>
-  <nav><a href="projects.html">Projects</a><a href="reviews.html">Reviews</a><a href="process.html">How it works</a><a href="index.html#estimator">Cost estimator</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<div class="drawer" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="drawer-top"><a class="mark" href="index.html"><span class="sq"><i></i><i></i><i></i></span><span><b>PREMIERE</b> <small>REMODELING GROUP</small></span></a><button class="x" type="button" data-close-menu aria-label="Close menu">×</button></div>
+  <nav aria-label="Mobile menu"><a href="projects.html">Projects</a><a href="reviews.html">Reviews</a><a href="process.html">How it works</a><a href="index.html#estimator">Cost estimator</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
   <a class="btn" href="tel:+18046474669">Call (804) 647-4669</a>
 </div>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="hero" style="padding-bottom:clamp(48px,6vw,80px)">
   <div class="wrap two" style="align-items:end">
     <div><p class="eyebrow">How it works</p><h1 class="h-hero" style="margin-top:22px">From first visit to final walkthrough.</h1></div>
-    <p class="lead">Four simple steps, with everything in writing and nothing left to guesswork. Here's exactly what working with Premiere Remodeling Group looks like.</p>
+    <p class="lead">Four simple steps, with everything in writing. Here's exactly what working with Premiere Remodeling Group looks like.</p>
   </div>
 </section>
 
@@ -51,7 +51,7 @@
       <li class="tl rv">
         <span class="tl-n">02</span>
         <div class="tl-body"><h2>Deposit to get scheduled</h2>
-          <p class="lead">When you're happy with the estimate, you approve it and pay the deposit. The deposit reserves your start date on our calendar and lets us order your materials, so your project starts on time.</p>
+          <p class="lead">When you're happy with the estimate, you approve it and pay the deposit. The deposit reserves your start date on our calendar and lets us order your materials. Start dates can move for weather, permits or material delays, and we tell you if that happens.</p>
           <ul class="ticks"><li>The deposit amount is listed in your estimate</li><li>The remaining payments follow the schedule in your estimate</li><li>Any change to the scope is documented and approved in writing first</li></ul>
         </div>
       </li>
@@ -75,14 +75,15 @@
 
 <section class="band">
   <div class="wrap two">
-    <div class="rv"><p class="eyebrow">Questions</p><h2 class="h-sec" style="margin-top:18px">Good to know.</h2><p class="lead" style="margin-top:22px">Still have questions? Call <a href="tel:+18046474669">(804) 647-4669</a>. Hablamos español.</p></div>
+    <div class="rv"><p class="eyebrow">Questions</p><h2 class="h-sec" style="margin-top:18px">Good to know.</h2><p class="lead" style="margin-top:22px">Still have questions? Call <a href="tel:+18046474669">(804) 647-4669</a>. <span lang="es">Hablamos español.</span></p></div>
     <div class="faq rv">
       <details><summary>Is the estimate really free?</summary><p>Yes. We visit, measure and prepare your custom estimate at no cost and with no obligation.</p></details>
       <details><summary>How much is the deposit?</summary><p>It depends on the size and type of project. Your exact deposit amount and the full payment schedule are written in your estimate before you sign anything.</p></details>
       <details><summary>How do I see progress photos?</summary><p>When work starts, we send you a private link to our in-house client app. Open it on your phone or computer to see photos of your project as it moves along.</p></details>
-      <details><summary>What if I want to change something mid-project?</summary><p>No problem. We write up the change and its price, and you approve it in writing before that work begins, so there are never surprises on the final bill.</p></details>
+      <details><summary>What if I want to change something mid-project?</summary><p>No problem. We write up the change and its price, and you approve it in writing before that work begins.</p></details>
       <details><summary>What happens at the final walkthrough?</summary><p>We review the finished work with you in person. Anything that needs attention gets taken care of before the job is closed out.</p></details>
-      <details><summary>Do you offer financing?</summary><p>Yes, financing is available. Ask us about options when we prepare your estimate.</p></details>
+      <details><summary>Can I cancel or get a refund?</summary><p>Your signed contract explains your cancellation rights. See our <a href="refunds.html">Refunds &amp; Cancellations</a> page for how deposits and cancellations work.</p></details>
+      <details><summary>Do you offer financing?</summary><p>Yes, financing is available, subject to approval and the terms of the financing provider. Ask us about options when we prepare your estimate.</p></details>
     </div>
   </div>
 </section>
@@ -100,11 +101,12 @@
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr-grid">
-      <div><a class="mark" href="index.html"><span class="sq"><i></i><i></i><i></i></span><span><b>PREMIERE</b><small>REMODELING GROUP</small></span></a><p style="margin-top:20px">9510 Iron Bridge Road, Suite 100<br>North Chesterfield, VA 23234</p></div>
-      <div><h4>Contact</h4><ul><li><a href="tel:+18046474669">(804) 647-4669</a></li><li><a href="mailto:info@premiereremodeling.com">info@premiereremodeling.com</a></li><li><p>Hablamos español</p></li></ul></div>
-      <div><h4>Explore</h4><ul><li><a href="projects.html">Projects</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="process.html">How it works</a></li><li><a href="index.html#estimator">Cost estimator</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-      <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/premiereremodeling/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+      <div><a class="mark" href="index.html"><span class="sq"><i></i><i></i><i></i></span><span><b>PREMIERE</b> <small>REMODELING GROUP</small></span></a><p style="margin-top:20px">9510 Iron Bridge Road, Suite 100<br>North Chesterfield, VA 23234</p></div>
+      <div><h2>Contact</h2><ul><li><a href="tel:+18046474669">(804) 647-4669</a></li><li><a href="mailto:info@premiereremodeling.com">info@premiereremodeling.com</a></li><li><p lang="es">Hablamos español</p></li></ul></div>
+      <div><h2>Explore</h2><ul><li><a href="projects.html">Projects</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="process.html">How it works</a></li><li><a href="index.html#estimator">Cost estimator</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h2>Follow</h2><ul><li><a href="https://www.instagram.com/premiereremodeling/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)">Instagram</a></li></ul></div>
     </div>
+    <nav class="ftr-legal" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="cookies.html">Cookie Policy</a><a href="refunds.html">Refunds &amp; Cancellations</a><a href="accessibility.html">Accessibility</a></nav>
     <div class="ftr-bot"><span>© <span data-year>2026</span> Premiere Remodeling Group LLC</span><span>BBB A+ Accredited · Home Depot Pro Referral Top Pro · Virginia Class C Contractor #2705188588</span></div>
   </div>
 </footer>

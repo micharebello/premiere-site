@@ -6,16 +6,33 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const photosOf = (p) => [...new Set([p.image, ...(p.gallery || []), p.before, p.after].filter(Boolean))];
 
+  const altOf = (src, p) => (D.alts && D.alts[src]) || `${p.title}. ${p.description}`;
+
   /* header condenses on scroll */
   const hdr = $(".hdr");
   const onScroll = () => hdr && hdr.classList.toggle("small", scrollY > 40);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   /* mobile drawer */
+  const trap = (box, e) => {
+    if (e.key !== "Tab") return;
+    const f = $$("a[href], button:not([disabled])", box).filter((x) => x.offsetParent !== null || x.getClientRects().length);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  };
   const drawer = $(".drawer");
-  $$("[data-open-menu]").forEach((b) => b.addEventListener("click", () => { drawer.classList.add("open"); document.body.style.overflow = "hidden"; $(".x", drawer).focus(); }));
-  const closeDrawer = () => { drawer.classList.remove("open"); document.body.style.overflow = ""; };
-  $$("[data-close-menu], .drawer nav a").forEach((b) => b.addEventListener("click", closeDrawer));
+  const openers = $$("[data-open-menu]");
+  let opener = null;
+  openers.forEach((b) => b.addEventListener("click", () => { opener = b; drawer.classList.add("open"); b.setAttribute("aria-expanded", "true"); document.body.style.overflow = "hidden"; $(".x", drawer).focus(); }));
+  const closeDrawer = () => { drawer.classList.remove("open"); openers.forEach((b) => b.setAttribute("aria-expanded", "false")); document.body.style.overflow = ""; };
+  $$("[data-close-menu]").forEach((b) => b.addEventListener("click", () => { closeDrawer(); opener && opener.focus(); }));
+  $$(".drawer nav a").forEach((b) => b.addEventListener("click", closeDrawer));
+  addEventListener("keydown", (e) => {
+    if (!drawer || !drawer.classList.contains("open")) return;
+    if (e.key === "Escape") { closeDrawer(); opener && opener.focus(); } else trap(drawer, e);
+  });
 
   /* image fallback (keeps layout if a photo cannot load) */
   const guard = (img) => {
@@ -29,15 +46,15 @@
   const media = (p) => {
     if (p.before && p.after) return `
       <div class="ba" style="--p:50%">
-        <img src="${esc(p.before)}" alt="${esc(p.title)}, before" loading="lazy">
-        <img class="after" src="${esc(p.after)}" alt="${esc(p.title)}, after" loading="lazy">
+        <img src="${esc(p.before)}" alt="${esc(altOf(p.before, p))}" loading="lazy">
+        <img class="after" src="${esc(p.after)}" alt="${esc(altOf(p.after, p))}" loading="lazy">
         <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
         <div class="handle"></div>
         <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
       </div>`;
     const n = photosOf(p).length;
     return `<button class="ph" type="button" data-lb="${esc(p.id)}" data-title="${esc(p.title)}" aria-label="View ${n} photo${n > 1 ? "s" : ""} of ${esc(p.title)}">
-        <img src="${esc(p.image)}" alt="${esc(p.title)}, ${esc(p.location)}" loading="lazy" width="900" height="650">
+        <img src="${esc(p.image)}" alt="${esc(altOf(p.image, p))}" loading="lazy" width="900" height="650">
         ${n > 1 ? `<span class="count">${n} photos</span>` : ""}
       </button>`;
   };
@@ -68,17 +85,22 @@
   const heroSrc = D.projects.filter((p) => p.featured && p.image);
   $$("[data-hero]").forEach((el, i) => {
     const p = heroSrc[i]; if (!p) return;
-    el.dataset.title = p.title; el.dataset.lb = p.id;
-    el.innerHTML = `<img src="${esc(p.image)}" alt="${esc(p.title)} by Premiere Remodeling Group" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>`;
+    el.dataset.title = p.title; el.dataset.lb = p.id; el.setAttribute("aria-label", `View photos: ${p.title}`);
+    el.innerHTML = `<img src="${esc(p.image)}" alt="${esc(altOf(p.image, p))}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>`;
   });
 
   /* photo strip (home page) */
   const strip = $("#strip");
   if (strip) {
     const items = D.projects.flatMap((p) => photosOf(p).filter((s) => s !== p.before).map((src) => ({ src, p })));
-    const row = items.map(({ src, p }) => `<button class="strip-item ph" type="button" data-lb="${esc(p.id)}" data-src="${esc(src)}" data-title="${esc(p.title)}" aria-label="View ${esc(p.title)}"><img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy"></button>`).join("");
-    strip.innerHTML = `<div class="strip-track">${row}${row.replace(/aria-label="/g, 'tabindex="-1" aria-hidden="true" aria-label="')}</div>`;
+    const row = items.map(({ src, p }) => `<button class="strip-item ph" type="button" data-lb="${esc(p.id)}" data-src="${esc(src)}" data-title="${esc(p.title)}" aria-label="View ${esc(p.title)}"><img src="${esc(src)}" alt="${esc(altOf(src, p))}" loading="lazy"></button>`).join("");
+    strip.innerHTML = `<div class="strip-track">${row}${row.replace(/<button /g, '<button tabindex="-1" aria-hidden="true" ')}</div>`;
   }
+  const stripBtn = $("[data-strip-toggle]");
+  if (stripBtn && strip) stripBtn.addEventListener("click", () => {
+    const paused = strip.classList.toggle("paused");
+    stripBtn.setAttribute("aria-pressed", String(paused));
+  });
   $$(".ph img").forEach(guard);
 
   /* reviews: platform cards, highlights and summary */
@@ -112,11 +134,11 @@
   const lb = $(".lb");
   if (lb) {
     const track = $(".lb-track", lb);
-    let items = [], proj = null;
+    let items = [], proj = null, back = null;
     const open = (id, src) => {
-      proj = D.projects.find((p) => p.id === id); if (!proj) return;
+      proj = D.projects.find((p) => p.id === id); if (!proj) return; back = document.activeElement;
       items = photosOf(proj);
-      track.innerHTML = items.map((s, i) => `<div class="lb-slide"><img src="${esc(s)}" alt="${esc(proj.title)}, photo ${i + 1}"></div>`).join("");
+      track.innerHTML = items.map((s, i) => `<div class="lb-slide"><img src="${esc(s)}" alt="${esc(altOf(s, proj))}"></div>`).join("");
       lb.classList.add("open"); document.body.style.overflow = "hidden";
       const i = Math.max(0, items.indexOf(src));
       requestAnimationFrame(() => { track.scrollLeft = track.clientWidth * i; label(); });
@@ -129,12 +151,12 @@
       $(".lb-desc", lb).textContent = `${items.length > 1 ? `${idx() + 1} / ${items.length} · ` : ""}${proj.category} · ${proj.location} — ${proj.description}`;
     };
     const go = (d) => track.scrollTo({ left: track.clientWidth * Math.min(items.length - 1, Math.max(0, idx() + d)), behavior: reduce ? "auto" : "smooth" });
-    const close = () => { lb.classList.remove("open"); document.body.style.overflow = ""; };
+    const close = () => { lb.classList.remove("open"); document.body.style.overflow = ""; back && back.focus && back.focus(); };
     track.addEventListener("scroll", () => requestAnimationFrame(label), { passive: true });
     $("[data-prev]", lb).addEventListener("click", () => go(-1));
     $("[data-next]", lb).addEventListener("click", () => go(1));
     $(".x", lb).addEventListener("click", close);
-    addEventListener("keydown", (e) => { if (!lb.classList.contains("open")) return; if (e.key === "Escape") close(); if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
+    addEventListener("keydown", (e) => { if (!lb.classList.contains("open")) return; trap(lb, e); if (e.key === "Escape") close(); if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
     document.addEventListener("click", (e) => { const t = e.target.closest("[data-lb]"); if (t) { e.preventDefault(); open(t.dataset.lb, t.dataset.src); } });
   }
 

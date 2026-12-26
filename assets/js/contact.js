@@ -14,7 +14,8 @@
     if (pre.details) form.details.value = pre.details + "\n\n";
 
     const thanks = () => {
-      wrap.innerHTML = `<div class="thanks" role="status"><p class="eyebrow">Request received</p><h2 class="h-sec" style="margin-top:18px">Thank you. We’ll be in touch.</h2><p class="lead" style="margin-top:20px">Your project details have been sent to our team. We will reach out within one business day to confirm the next step.</p><p class="small muted" style="margin-top:20px">Need us sooner? Call <a href="${D.company.phoneHref}">${esc(D.company.phone)}</a>.</p><a class="btn ghost" style="margin-top:28px" href="projects.html">Explore our work</a></div>`;
+      wrap.innerHTML = `<div class="thanks" role="status" tabindex="-1"><p class="eyebrow">Request received</p><h2 class="h-sec" style="margin-top:18px">Thank you. We’ll be in touch.</h2><p class="lead" style="margin-top:20px">Your project details have been sent to our team. We will reach out within one business day to confirm the next step.</p><p class="small muted" style="margin-top:20px">Need us sooner? Call <a href="${D.company.phoneHref}">${esc(D.company.phone)}</a>.</p><a class="btn ghost" style="margin-top:28px" href="projects.html">Explore our work</a></div>`;
+      wrap.firstElementChild.focus();
       try { sessionStorage.removeItem("prg-estimate"); } catch (_) {}
     };
 
@@ -27,17 +28,20 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       msg.textContent = "";
+      [form.name, form.phone, form.email, form.consent].forEach((el) => el.removeAttribute("aria-invalid"));
+      const bad = (el, text) => { msg.textContent = text; el.setAttribute("aria-invalid", "true"); el.focus(); };
       const f = new FormData(form);
       if (f.get("botcheck")) return;
       const data = {
         name: (f.get("name") || "").trim(), phone: (f.get("phone") || "").trim(), email: (f.get("email") || "").trim(),
         address: f.get("address"), project_type: f.get("project_type"), timeline: f.get("timeline"), budget: f.get("budget"),
+        consent: "Agreed to Privacy Policy, Terms and contact by phone, text or email (" + new Date().toISOString() + ")",
         preferred_contact: [f.get("preferred_contact"), f.get("spanish")].filter(Boolean).join(" · "), details: f.get("details")
       };
-      if (data.name.length < 2) { msg.textContent = "Please enter your full name."; form.name.focus(); return; }
-      if (!/^[\d\s()+.-]{7,}$/.test(data.phone)) { msg.textContent = "Please enter a valid phone number."; form.phone.focus(); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { msg.textContent = "Please enter a valid email address."; form.email.focus(); return; }
-      if (!form.consent.checked) { msg.textContent = "Please check the box so we can contact you."; return; }
+      if (data.name.length < 2) { bad(form.name, "Please enter your full name."); return; }
+      if (!/^[\d\s()+.-]{7,}$/.test(data.phone)) { bad(form.phone, "Please enter a valid phone number."); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { bad(form.email, "Please enter a valid email address."); return; }
+      if (!form.consent.checked) { bad(form.consent, "Please check the box to agree so we can contact you."); return; }
       const keys = (D.web3formsKeys || []).filter(Boolean);
       if (!keys.length) { fallback(data); return; }
       const btn = form.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Sending…";

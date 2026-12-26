@@ -11,26 +11,26 @@
 <meta property="og:description" content="Owner-led remodeling in Richmond, Chesterfield and Henrico. BBB A+ rated, Home Depot Pro Referral Top Pro. Kitchens, baths, decks, additions and more, with one fixed, written price.">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","name":"Premiere Remodeling Group LLC","telephone":"+1-804-647-4669","email":"info@premiereremodeling.com","foundingDate":"2018","address":{"@type":"PostalAddress","streetAddress":"9510 Iron Bridge Road, Suite 100","addressLocality":"North Chesterfield","addressRegion":"VA","postalCode":"23234","addressCountry":"US"},"areaServed":["Richmond","Chesterfield","Henrico","Midlothian","Chester","Glen Allen","Mechanicsville","Ashland","Sandston","Colonial Heights","Hopewell","Petersburg","Fredericksburg","Charlottesville","Williamsburg","Newport News","West Point"],"sameAs":["https://www.instagram.com/premiereremodeling/"]}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header class="hdr">
   <div class="wrap">
-    <a class="mark" href="index.html" aria-label="Premiere Remodeling Group home"><span class="sq"><i></i><i></i><i></i></span><span><b>PREMIERE</b><small>REMODELING GROUP</small></span></a>
+    <a class="mark" href="index.html"><span class="sq"><i></i><i></i><i></i></span><span><b>PREMIERE</b> <small>REMODELING GROUP</small></span></a>
     <nav class="nav" aria-label="Main"><a href="projects.html">Projects</a><a href="reviews.html">Reviews</a><a href="process.html">How it works</a><a href="#estimator">Cost estimator</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
-    <div class="hdr-cta"><a class="tel" href="tel:+18046474669">(804) 647-4669</a><a class="btn sm" href="contact.html">Request an estimate</a><button class="menu-btn" type="button" data-open-menu aria-label="Open menu"><span></span></button></div>
+    <div class="hdr-cta"><a class="tel" href="tel:+18046474669">(804) 647-4669</a><a class="btn sm" href="contact.html">Request an estimate</a><button class="menu-btn" type="button" data-open-menu aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button></div>
   </div>
 </header>
-<div class="drawer" aria-label="Menu">
-  <div class="drawer-top"><a class="mark" href="index.html"><span class="sq"><i></i><i></i><i></i></span><span><b>PREMIERE</b><small>REMODELING GROUP</small></span></a><button class="x" type="button" data-close-menu aria-label="Close menu">×</button></div>
-  <nav><a href="projects.html">Projects</a><a href="reviews.html">Reviews</a><a href="process.html">How it works</a><a href="#estimator">Cost estimator</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<div class="drawer" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="drawer-top"><a class="mark" href="index.html"><span class="sq"><i></i><i></i><i></i></span><span><b>PREMIERE</b> <small>REMODELING GROUP</small></span></a><button class="x" type="button" data-close-menu aria-label="Close menu">×</button></div>
+  <nav aria-label="Mobile menu"><a href="projects.html">Projects</a><a href="reviews.html">Reviews</a><a href="process.html">How it works</a><a href="#estimator">Cost estimator</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
   <a class="btn" href="tel:+18046474669">Call (804) 647-4669</a>
 </div>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="hero">
   <div class="wrap">
     <div class="hero-grid">
@@ -41,8 +41,8 @@
         <div class="ctas"><a class="btn" href="contact.html">Request a free estimate <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn ghost" href="#estimator">Estimate my cost</a></div>
       </div>
       <div class="seals" aria-label="Ratings and recognition">
-        <a class="seal" href="https://www.bbb.org/us/va/richmond/profile/remodeling/premiere-remodeling-group-llc-0603-63415169" target="_blank" rel="noopener" aria-label="BBB A+ rating, Accredited Business">
-          <span class="big">A+</span><span class="lab">BBB rating</span><span class="sub">Accredited Business</span>
+        <a class="seal" href="https://www.bbb.org/us/va/richmond/profile/remodeling/premiere-remodeling-group-llc-0603-63415169" target="_blank" rel="noopener">
+          <span class="big">A+</span> <span class="lab">BBB rating</span> <span class="sub">Accredited Business</span>
         </a>
         <div class="seal" role="img" aria-label="Top Pro, The Home Depot Pro Referral">
           <span class="stars" aria-hidden="true"><i></i><i></i><i></i></span><span class="tp">Top Pro</span><span class="lab">The Home Depot</span><span class="sub">Pro Referral</span>
@@ -50,8 +50,8 @@
       </div>
     </div>
     <div class="hero-photos">
-      <a class="ph hp-main" href="projects.html" data-hero></a>
-      <div class="stack"><a class="ph hp-side" href="projects.html" data-hero></a><a class="ph hp-side" href="projects.html" data-hero></a></div>
+      <a class="ph hp-main" href="projects.html" data-hero aria-label="Project photo"></a>
+      <div class="stack"><a class="ph hp-side" href="projects.html" data-hero aria-label="Project photo"></a><a class="ph hp-side" href="projects.html" data-hero aria-label="Project photo"></a></div>
     </div>
   </div>
 </section>
@@ -66,6 +66,7 @@
 </section>
 
 <section class="creds" aria-label="Credentials">
+  <h2 class="sr">Credentials</h2>
   <div class="wrap">
     <div class="cred rv"><h3>BBB A+ · Accredited</h3><p>Better Business Bureau</p></div>
     <div class="cred rv"><h3>Home Depot Top Pro</h3><p>The Home Depot Pro Referral</p></div>
@@ -80,7 +81,7 @@
     <div class="copy rv" style="padding-top:12px">
       <p class="lead">Premiere Remodeling Group is an owner-led general contractor based in North Chesterfield. Owner Michael Lopez walks each job himself.</p>
       <p class="lead">Every estimate is one clear, all-in price with the full scope, assumptions and exclusions written out, so you know exactly what you are buying before work begins. Changes are documented and approved in writing.</p>
-      <p class="esp">Hablamos español.</p>
+      <p class="esp" lang="es">Hablamos español.</p>
     </div>
   </div>
 </section>
@@ -104,7 +105,8 @@
   <div class="wrap">
     <div class="sec-head rv"><div><p class="eyebrow">From the job site</p><h2 class="h-sec" style="margin-top:18px">Real projects, real photos.</h2></div><a class="link" href="projects.html">Browse every project →</a></div>
   </div>
-  <div id="strip" class="strip" aria-label="Project photos"></div>
+  <div class="wrap strip-ctl"><button class="add" type="button" data-strip-toggle aria-pressed="false">Pause moving photos</button></div>
+  <div id="strip" class="strip" role="group" aria-label="Project photos"></div>
 </section>
 
 <section class="band">
@@ -116,7 +118,7 @@
 
 <section id="process" class="band dark">
   <div class="wrap">
-    <div class="sec-head rv"><div><p class="eyebrow">How we work</p><h2 class="h-sec" style="margin-top:18px;max-width:640px">A clear process, and no surprises.</h2></div><a class="link" style="color:#fff;border-color:#fff" href="process.html">See the full process →</a></div>
+    <div class="sec-head rv"><div><p class="eyebrow">How we work</p><h2 class="h-sec" style="margin-top:18px;max-width:640px">A clear process, with everything in writing.</h2></div><a class="link" style="color:#fff;border-color:#fff" href="process.html">See the full process →</a></div>
     <div class="steps">
       <div class="step rv"><div class="num">01</div><h3>Free custom estimate</h3><p>We visit, listen and measure, then prepare a custom estimate at no cost: one fixed, all-in price with the full scope in writing.</p></div>
       <div class="step rv"><div class="num">02</div><h3>Deposit to get scheduled</h3><p>Once you approve your estimate, a deposit reserves your start date and lets us order materials.</p></div>
@@ -152,6 +154,7 @@
     <div class="sec-head rv"><div><p class="eyebrow">Reviews</p><h2 class="h-sec" style="margin-top:18px">Reviewed across the web.</h2></div><a class="link" href="reviews.html">Read all reviews →</a></div>
     <div id="highlights" class="quote-grid" data-limit="3"></div>
     <div id="reviews-grid" class="rev-grid"></div>
+    <p class="small muted" style="margin-top:18px">Selected reviews rated 4 stars or higher; not every review is shown here. Platform ratings and counts as of November 2026, and they include all reviews on each site.</p>
   </div>
 </section>
 
@@ -175,11 +178,12 @@
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr-grid">
-      <div><a class="mark" href="index.html"><span class="sq"><i></i><i></i><i></i></span><span><b>PREMIERE</b><small>REMODELING GROUP</small></span></a><p style="margin-top:20px">9510 Iron Bridge Road, Suite 100<br>North Chesterfield, VA 23234</p></div>
-      <div><h4>Contact</h4><ul><li><a href="tel:+18046474669">(804) 647-4669</a></li><li><a href="mailto:info@premiereremodeling.com">info@premiereremodeling.com</a></li><li><p>Hablamos español</p></li></ul></div>
-      <div><h4>Explore</h4><ul><li><a href="projects.html">Projects</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="process.html">How it works</a></li><li><a href="index.html#estimator">Cost estimator</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-      <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/premiereremodeling/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+      <div><a class="mark" href="index.html"><span class="sq"><i></i><i></i><i></i></span><span><b>PREMIERE</b> <small>REMODELING GROUP</small></span></a><p style="margin-top:20px">9510 Iron Bridge Road, Suite 100<br>North Chesterfield, VA 23234</p></div>
+      <div><h2>Contact</h2><ul><li><a href="tel:+18046474669">(804) 647-4669</a></li><li><a href="mailto:info@premiereremodeling.com">info@premiereremodeling.com</a></li><li><p lang="es">Hablamos español</p></li></ul></div>
+      <div><h2>Explore</h2><ul><li><a href="projects.html">Projects</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="process.html">How it works</a></li><li><a href="index.html#estimator">Cost estimator</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h2>Follow</h2><ul><li><a href="https://www.instagram.com/premiereremodeling/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)">Instagram</a></li></ul></div>
     </div>
+    <nav class="ftr-legal" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="cookies.html">Cookie Policy</a><a href="refunds.html">Refunds &amp; Cancellations</a><a href="accessibility.html">Accessibility</a></nav>
     <div class="ftr-bot"><span>© <span data-year>2026</span> Premiere Remodeling Group LLC</span><span>BBB A+ Accredited · Home Depot Pro Referral Top Pro · Virginia Class C Contractor #2705188588</span></div>
   </div>
 </footer>
